@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared/model/TemaProvider.dart';
+import 'package:shared/model/UserProvider.dart';
+import 'package:shared/screen/homepage.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(
-    ChangeNotifierProvider(
-      create: (context) => Temaprovider(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => Temaprovider()),
+        ChangeNotifierProvider(create: (_) => UserProvider()),
+      ],
       child: MyApp(),
-      )
+    ),
   );
 }
 
@@ -27,37 +32,6 @@ class MyApp extends StatelessWidget {
           home: HomePage(),
         );
       },
-    );
-  }
-}
-
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final temaProvider = Provider.of<Temaprovider>(context);
-
-    return Scaffold(
-      appBar: AppBar(title: Text(
-        "Ganti Mode"
-        )
-        ),
-      body: Padding(
-        padding: const EdgeInsets.all(10),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text('Mode Gelap'),
-            Switch(
-              value: temaProvider.ModeGelap,
-              onChanged: (value) {
-                temaProvider.gantitema(value);
-              },
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
